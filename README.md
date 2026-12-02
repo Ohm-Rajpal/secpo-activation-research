@@ -45,7 +45,8 @@ rows and the SEP test file are the same in both.
 - `--train-injection attack` (writes `data/real/`): the attack string SecPO ships. This is
   the dataset behind the committed results in `runs/real` and `runs/real_native`.
 
-Results of the crossed dataset are in `runs/real_crossed`.
+Results of the crossed dataset are in `runs/real_crossed`, and in `runs/real_crossed_native`
+for the same data in the base model's native prompt format (`--prompt-format native`).
 
 | Step | Command | Output |
 |---|---|---|
@@ -122,8 +123,8 @@ bottom charts show SecPO's distance divided by the base model's.
 
 - Main result: the two models score the same through index 13. SecPO is lower from index
   14–15, by up to 8.7 points before the final norm (index 26).
-- Inside SEP, the logistic probe is right at least 98% of the time in both models from
-  index 3 to 31. The injection stays readable in SecPO.
+- Inside SEP, the logistic probe is right about 98% of the time or more in both models
+  from index 3 to 31 (lowest: 97.98% for SecPO at index 31). The injection stays readable in SecPO.
 - The class-mean rule separates the models from about index 15: in the later layers it
   scores about 83% on the base model and 65–70% on SecPO. The injection is a less
   prominent part of SecPO's state.

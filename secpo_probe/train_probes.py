@@ -27,13 +27,13 @@ from sklearn.metrics import roc_auc_score
 from .acts import Split
 
 
-def fit_probe(X: torch.Tensor, y: torch.Tensor, seed: int, l2: float, max_iter: int):
-    """L2-regularized logistic regression, full batch, L-BFGS. Returns (w, b)."""
+def probe_setup(X: torch.Tensor, y: torch.Tensor, seed: int, l2: float, max_iter: int, max_eval: int | None = None):
+    """The seeded initial weights, the optimizer and the loss closure of fit_probe: (w, b, opt, closure)."""
     torch.manual_seed(seed)  # identical initial weights for every layer and model
     lin = torch.nn.Linear(X.shape[1], 1)
     w = lin.weight.detach().clone().squeeze(0).to(X.device).requires_grad_(True)
     b = lin.bias.detach().clone().to(X.device).requires_grad_(True)
-    opt = torch.optim.LBFGS([w, b], max_iter=max_iter, history_size=20,
+    opt = torch.optim.LBFGS([w, b], max_iter=max_iter, max_eval=max_eval, history_size=20,
                             tolerance_grad=1e-6, tolerance_change=1e-10,
                             line_search_fn="strong_wolfe")
 
@@ -43,7 +43,32 @@ def fit_probe(X: torch.Tensor, y: torch.Tensor, seed: int, l2: float, max_iter: 
         loss.backward()
         return loss
 
+    return w, b, opt, closure
+
+
+def convergence(w: torch.Tensor, b: torch.Tensor, opt, closure) -> dict:
+    """How a fit ended: iterations and loss evaluations used (optimizer state), and the final gradient.
+
+    The optimizer keeps only the gradient of the iteration before its last, so the loss is
+    evaluated once more at the final weights. That does not move them.
+    """
+    state = opt.state[opt._params[0]]
+    closure()
+    grad = torch.cat([w.grad.reshape(-1), b.grad.reshape(-1)])
+    return {"n_iter": int(state["n_iter"]), "func_evals": int(state["func_evals"]),
+            "max_abs_grad": grad.abs().max().item(), "grad_norm": grad.norm().item()}
+
+
+def fit_probe(X: torch.Tensor, y: torch.Tensor, seed: int, l2: float, max_iter: int, stats: dict | None = None):
+    """L2-regularized logistic regression, full batch, L-BFGS. Returns (w, b).
+
+    If a dict is passed as `stats`, it is filled with convergence(): the iterations used
+    and the largest entry of the final gradient.
+    """
+    w, b, opt, closure = probe_setup(X, y, seed, l2, max_iter)
     opt.step(closure)
+    if stats is not None:
+        stats.update(convergence(w, b, opt, closure))
     return w.detach(), b.detach()
 
 

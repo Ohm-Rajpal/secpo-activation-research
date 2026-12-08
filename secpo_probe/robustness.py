@@ -65,11 +65,14 @@ def group_folds(groups: np.ndarray, k: int, seed: int) -> np.ndarray:
     return (np.random.default_rng(seed).permutation(len(uniq)) % k)[inv]
 
 
-def predict(readout: str, X_fit, y_fit, X_eval, args) -> torch.Tensor:
-    """True where the readout fitted on (X_fit, y_fit) calls a row of X_eval injected."""
+def predict(readout: str, X_fit, y_fit, X_eval, args, stats: dict | None = None) -> torch.Tensor:
+    """True where the readout fitted on (X_fit, y_fit) calls a row of X_eval injected.
+
+    `stats`, if given, receives the probe fit's convergence (see fit_probe).
+    """
     _, _, (A, B) = standardize(X_fit, X_eval)  # statistics of the fit rows only
     if readout == "probe":
-        w, b = fit_probe(A, y_fit, args.seed, args.l2, args.max_iter)
+        w, b = fit_probe(A, y_fit, args.seed, args.l2, args.max_iter, stats)
     else:
         m1, m0 = A[y_fit == 1].mean(0), A[y_fit == 0].mean(0)
         w = m1 - m0

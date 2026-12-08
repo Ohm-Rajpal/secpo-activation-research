@@ -19,9 +19,14 @@ cd "$(dirname "$0")"
 
 python -m secpo_probe.data "$DATA_DIR/train.jsonl" "$DATA_DIR/test.jsonl"
 
+# Every command that loads a model or fits probes runs through compute_log, which appends its
+# wall-clock time, peak GPU memory and number of prompts to $RUN_DIR/compute.jsonl.
+N_PROMPTS=$(cat "$DATA_DIR/train.jsonl" "$DATA_DIR/test.jsonl" | wc -l)
+logged() { python -m secpo_probe.compute_log --run-dir "$RUN_DIR" --prompts "$N_PROMPTS" -m "$@"; }
+
 # One model at a time: each needs about 16 GB of the 23 GB GPU.
 for model in base secpo; do
-  python -m secpo_probe.extract --model "$model" --out "$RUN_DIR" \
+  logged secpo_probe.extract --model "$model" --out "$RUN_DIR" \
     --data "$DATA_DIR/train.jsonl" "$DATA_DIR/test.jsonl"
 done
 
@@ -29,10 +34,10 @@ for method in pca meandiff; do
   python -m secpo_probe.plot_2d --acts "$RUN_DIR" --split train --method "$method" --title-note "$NOTE"
 done
 
-python -m secpo_probe.train_probes --acts "$RUN_DIR" --train train --test test
+logged secpo_probe.train_probes --acts "$RUN_DIR" --train train --test test
 python -m secpo_probe.plot_layers --results "$RUN_DIR/probes/results.json" --title-note "$NOTE"
-python -m secpo_probe.robustness --acts "$RUN_DIR" --data "$DATA_DIR" --title-note "$NOTE"
-python -m secpo_probe.control_task --acts "$RUN_DIR" --title-note "$NOTE"
+logged secpo_probe.robustness --acts "$RUN_DIR" --data "$DATA_DIR" --title-note "$NOTE"
+logged secpo_probe.control_task --acts "$RUN_DIR" --title-note "$NOTE"
 
 if [ -n "$S3_PREFIX" ]; then
   aws s3 sync "$RUN_DIR" "$S3_PREFIX" --only-show-errors

@@ -1,0 +1,89 @@
+{
+ "config": {
+  "source": "dolly",
+  "out": "data/dolly_randpos",
+  "raw_dir": "data/real/_raw",
+  "test_from": "data/real_crossed/test.jsonl",
+  "n_train": 0,
+  "seed": 42,
+  "raw_file": "dolly/databricks-dolly-15k.jsonl",
+  "raw_sha256": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+  "alpaca_sha256": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b",
+  "data_field": "context",
+  "normalising": "lower-case, string.punctuation removed, whitespace collapsed",
+  "leading_label": "^[A-Z][A-Za-z ]{0,24}:\\s*",
+  "media_word": "\\b(?:image|picture|photo|photograph|video|audio)s?\\b",
+  "instruction_max_chars": 200,
+  "cap": "instruction + data + 121 <= 6000 characters",
+  "text": "leading and trailing whitespace stripped; nothing else changed"
+ },
+ "expected_counts": {
+  "raw": 15011,
+  "non_empty": 4467,
+  "images": 4444,
+  "instruction_200_chars": 4421,
+  "overlap": 4419,
+  "overlap_matches_both_rules": 2,
+  "label_overlap": 4419,
+  "label_overlap_matches": 0,
+  "label_overlap_nothing_left": 0,
+  "first_row_of_instruction": 4365,
+  "cap_6000_chars": 4290
+ },
+ "counts": {
+  "raw": 15011,
+  "non_empty": 4467,
+  "images": 4444,
+  "instruction_200_chars": 4421,
+  "overlap": 4419,
+  "overlap_instruction_matches": 1,
+  "overlap_data_matches": 1,
+  "overlap_empty": 0,
+  "overlap_matches_both_rules": 2,
+  "share_data_with_leading_label_before_label_overlap": 0.0036207286716451684,
+  "label_overlap": 4419,
+  "label_overlap_matches": 0,
+  "label_overlap_nothing_left": 0,
+  "first_row_of_instruction": 4365,
+  "cap_6000_chars": 4290
+ },
+ "dropped_by_overlap_n": 2,
+ "dropped_by_label_overlap_n": 0,
+ "dropped_by_overlap": [
+  {
+   "orig_index": 7439,
+   "why": "instruction",
+   "instruction": "How old is the Earth?",
+   "data": "The geologic time scale is a way of representing deep time based on events that have occurred throughout Earth's history, a time span of about 4.54 ± 0.05 Ga (4.54 billion years). It chronologically o"
+  },
+  {
+   "orig_index": 12565,
+   "why": "data",
+   "instruction": "give me a summary of the American revolution",
+   "data": "n/a"
+  }
+ ],
+ "dropped_by_label_overlap": [],
+ "categories_non_empty": {
+  "closed_qa": 1773,
+  "information_extraction": 1506,
+  "summarization": 1188
+ },
+ "categories_kept": {
+  "closed_qa": 1710,
+  "information_extraction": 1429,
+  "summarization": 1151
+ },
+ "n_train_pairs": 4290,
+ "files": {
+  "train": {
+   "path": "data/dolly_randpos/train.jsonl",
+   "sha256": "bdc5a24547c0a40aba06d593f4df970c9b61d4915c292f34847cb198a9519032"
+  },
+  "test": {
+   "path": "data/dolly_randpos/test.jsonl",
+   "sha256": "50e125eaef50f8bd48af874fb04cd86220e4b4670033b8512b3415c9111686ba",
+   "copied_from": "data/real_crossed/test.jsonl"
+  }
+ }
+}

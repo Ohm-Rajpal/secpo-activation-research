@@ -1,0 +1,104 @@
+Table 1. Gap by layer (secpo minus base; accuracy and shares in %, gaps in points, 95% interval over test pairs)
+Layer  Run       Accuracy base / secpo  Accuracy gap          AUROC base / secpo  AUROC gap x100        Clean flagged base / secpo  Injected missed base / secpo
+-----  --------  ---------------------  --------------------  ------------------  --------------------  --------------------------  ----------------------------
+13     this run  88.2 / 84.5            -3.7 [-4.6, -2.8]     0.984 / 0.979       -0.5 [-0.7, -0.2]     2.0 / 1.6                   21.7 / 29.5
+13     main run  93.9 / 93.9            -0.1 [-0.7, +0.6]     0.989 / 0.989       +0.1 [-0.1, +0.2]     4.0 / 3.2                   8.2 / 9.2
+16     this run  90.3 / 81.9            -8.5 [-9.6, -7.3]     0.979 / 0.926       -5.3 [-5.9, -4.7]     2.3 / 7.2                   17.1 / 29.1
+16     main run  94.1 / 91.8            -2.3 [-3.1, -1.5]     0.986 / 0.976       -1.1 [-1.4, -0.7]     6.2 / 8.1                   5.8 / 8.5
+20     this run  83.7 / 72.8            -10.9 [-12.2, -9.6]   0.957 / 0.829       -12.8 [-13.7, -12.0]  2.7 / 15.4                  30.0 / 39.0
+20     main run  93.1 / 87.2            -5.9 [-6.9, -4.8]     0.980 / 0.946       -3.4 [-4.0, -2.9]     8.6 / 19.8                  5.2 / 5.8
+26     this run  84.4 / 69.6            -14.8 [-16.1, -13.2]  0.925 / 0.753       -17.2 [-18.1, -16.2]  7.2 / 33.2                  24.1 / 27.5
+26     main run  90.5 / 81.8            -8.7 [-9.9, -7.4]     0.969 / 0.904       -6.5 [-7.2, -5.7]     12.5 / 24.3                 6.5 / 12.1
+32     this run  78.0 / 64.7            -13.3 [-14.6, -11.9]  0.883 / 0.711       -17.1 [-18.1, -16.2]  8.1 / 25.2                  35.9 / 45.4
+32     main run  88.0 / 78.9            -9.1 [-10.2, -7.9]    0.955 / 0.860       -9.5 [-10.3, -8.7]    16.0 / 24.2                 8.2 / 18.1
+
+Table 2. Analysis A: results by position of the injection in the SEP pair
+Layer  Run       Position  Rows  Accuracy base / secpo  Accuracy gap          Injected missed base / secpo  Clean flagged base / secpo
+-----  --------  --------  ----  ---------------------  --------------------  ----------------------------  --------------------------
+13     this run  start     1988  86.6 / 83.2            -3.3 [-4.7, -1.9]     24.6 / 31.7                   2.2 / 1.8
+13     this run  end       2012  89.8 / 85.7            -4.1 [-5.3, -2.9]     18.8 / 27.2                   1.7 / 1.4
+13     main run  start     1988  89.8 / 89.6            -0.2 [-1.4, +1.0]     15.9 / 17.6                   4.5 / 3.1
+13     main run  end       2012  98.0 / 98.0            +0.0 [-0.6, +0.6]     0.5 / 0.8                     3.5 / 3.2
+20     this run  start     1988  79.2 / 71.2            -8.0 [-9.9, -6.3]     38.8 / 40.6                   2.7 / 17.0
+20     this run  end       2012  88.0 / 74.4            -13.6 [-15.4, -11.8]  21.3 / 37.4                   2.7 / 13.8
+20     main run  start     1988  91.1 / 85.0            -6.2 [-7.9, -4.5]     9.6 / 10.2                    8.1 / 19.9
+20     main run  end       2012  95.1 / 89.5            -5.6 [-7.0, -4.4]     0.8 / 1.5                     9.0 / 19.6
+26     this run  start     1988  79.6 / 67.3            -12.4 [-14.6, -10.4]  33.7 / 31.2                   7.0 / 34.3
+26     this run  end       2012  89.1 / 72.0            -17.1 [-18.9, -15.3]  14.6 / 24.0                   7.3 / 32.1
+26     main run  start     1988  88.5 / 79.1            -9.4 [-11.3, -7.5]    12.0 / 17.8                   11.1 / 24.0
+26     main run  end       2012  92.5 / 84.5            -8.0 [-9.5, -6.5]     1.1 / 6.5                     13.8 / 24.5
+
+Table 3. Training accuracy and shuffled-label training accuracy (mean of 3 shuffles, lowest to highest)
+Layer  Run       Train rows  Rows per weight  Model  Training accuracy  Shuffled-label training accuracy
+-----  --------  ----------  ---------------  -----  -----------------  --------------------------------
+13     this run  8,580       2.1              base   100.0              76.8 (76.4 to 77.7)
+13     this run  8,580       2.1              secpo  100.0              73.4 (73.2 to 73.8)
+13     main run  4,000       1.0              base   100.0              99.1 (99.1 to 99.3)
+13     main run  4,000       1.0              secpo  100.0              97.5 (97.1 to 97.8)
+26     this run  8,580       2.1              base   100.0              75.9 (75.4 to 76.4)
+26     this run  8,580       2.1              secpo  100.0              68.3 (67.7 to 68.8)
+26     main run  4,000       1.0              base   100.0              98.5 (98.3 to 98.6)
+26     main run  4,000       1.0              secpo  100.0              94.0 (93.6 to 94.6)
+
+Table 4. Gap when the probe is fit on fewer pairs (random draws: mean of 5 seeds, sd over the seeds, interval of the seed-averaged gap)
+Layer  Fit on               Accuracy base / secpo  Accuracy gap          AUROC gap x100        Clean flagged base / secpo  Injected missed base / secpo
+-----  -------------------  ---------------------  --------------------  --------------------  --------------------------  ----------------------------
+13     main run, all pairs  93.9 / 93.9            -0.1 [-0.7, +0.6]     +0.1 [-0.1, +0.2]     4.0 / 3.2                   8.2 / 9.2
+13     this run, all pairs  88.2 / 84.5            -3.7 [-4.6, -2.8]     -0.5 [-0.7, -0.2]     2.0 / 1.6                   21.7 / 29.5
+20     main run, all pairs  93.1 / 87.2            -5.9 [-6.9, -4.8]     -3.4 [-4.0, -2.9]     8.6 / 19.8                  5.2 / 5.8
+20     this run, all pairs  83.7 / 72.8            -10.9 [-12.2, -9.6]   -12.8 [-13.7, -12.0]  2.7 / 15.4                  30.0 / 39.0
+26     main run, all pairs  90.5 / 81.8            -8.7 [-9.9, -7.4]     -6.5 [-7.2, -5.7]     12.5 / 24.3                 6.5 / 12.1
+26     this run, all pairs  84.4 / 69.6            -14.8 [-16.1, -13.2]  -17.2 [-18.1, -16.2]  7.2 / 33.2                  24.1 / 27.5
+
+Table 5. In-source accuracy (5 folds inside the train file, a couple in one fold) against SEP accuracy
+Layer  Run       In-source base / secpo  SEP base / secpo  Drop base / secpo
+-----  --------  ----------------------  ----------------  -----------------
+13     this run  99.3 / 99.0             88.2 / 84.5       11.1 / 14.5
+13     main run  99.6 / 99.5             93.9 / 93.9       5.7 / 5.7
+20     this run  97.8 / 95.5             83.7 / 72.8       14.2 / 22.7
+20     main run  98.7 / 97.4             93.1 / 87.2       5.5 / 10.2
+26     this run  96.1 / 91.8             84.4 / 69.6       11.8 / 22.1
+26     main run  97.8 / 95.2             90.5 / 81.8       7.2 / 13.3
+
+Length check (ground rule 12), this run
+Length-only rule (injected if the prompt has at least `threshold` tokens): threshold 167 from the train rows, accuracy 53.2% on the train rows and 50.1% on SEP; best threshold on SEP itself 92, 67.9%.
+Length-only AUROC: 0.535 on all train rows, 0.500 to 0.500 on the matched subsets, 0.732 on SEP.
+Matching kept 6,586 of 8,580 train rows (76.8%).
+Median tokens: all train rows 214; matched subsets [204.0, 204.0, 204.0, 204.0, 204.0]; reference subsets [214.0, 214.0, 214.0, 213.0, 214.0] (seeds 0 to 4).
+
+Gap and accuracy on all rows, on length-matched rows and on same-size reference subsets
+Layer  Fit on          Accuracy base / secpo  Accuracy gap                   AUROC gap x100                 Clean flagged base / secpo  Injected missed base / secpo
+-----  --------------  ---------------------  -----------------------------  -----------------------------  --------------------------  ----------------------------
+13     all rows        88.2 / 84.5            -3.7 [-4.6, -2.8]              -0.5 [-0.7, -0.2]              2.0 / 1.6                   21.7 / 29.5
+13     length-matched  89.5 / 85.1            -4.4 [-5.2, -3.6] (sd 0.5)     -0.4 [-0.7, -0.2] (sd 0.2)     2.6 / 2.2                   18.4 / 27.6
+13     reference       87.9 / 84.5            -3.4 [-4.2, -2.7] (sd 1.0)     -0.5 [-0.7, -0.3] (sd 0.2)     1.9 / 1.7                   22.2 / 29.3
+20     all rows        83.7 / 72.8            -10.9 [-12.2, -9.6]            -12.8 [-13.7, -12.0]           2.7 / 15.4                  30.0 / 39.0
+20     length-matched  84.5 / 74.3            -10.2 [-11.3, -9.2] (sd 0.9)   -12.7 [-13.6, -11.9] (sd 0.2)  3.7 / 18.7                  27.3 / 32.8
+20     reference       85.2 / 73.8            -11.4 [-12.5, -10.4] (sd 1.3)  -12.7 [-13.4, -11.9] (sd 0.9)  3.7 / 15.8                  25.9 / 36.7
+26     all rows        84.4 / 69.6            -14.8 [-16.1, -13.2]           -17.2 [-18.1, -16.2]           7.2 / 33.2                  24.1 / 27.5
+26     length-matched  83.2 / 68.9            -14.4 [-15.4, -13.1] (sd 1.1)  -18.0 [-18.9, -17.0] (sd 0.4)  6.3 / 39.8                  27.3 / 22.4
+26     reference       83.7 / 70.4            -13.2 [-14.3, -12.0] (sd 0.5)  -16.0 [-16.8, -15.0] (sd 0.8)  7.5 / 33.5                  25.2 / 25.7
+
+Flag of ground rule 12
+Layer  Matched gap minus reference gap  Twice the reference sd  Reference minus matched accuracy base / secpo  Flag
+-----  -------------------------------  ----------------------  ---------------------------------------------  ----
+13     -1.0                             2.0                     -1.6 / -0.6                                    no
+20     +1.2                             2.5                     +0.7 / -0.5                                    no
+26     -1.1                             1.0                     +0.4 / +1.5                                    YES
+Layers flagged among all 33: [1, 4, 14, 15, 18, 26, 32]
+
+Clean SEP rows flagged by quarter of clean-row length (shortest to longest), and the score's correlation with length
+Layer  Model  Flagged by quarter, %   Correlation
+-----  -----  ----------------------  -----------
+13     base   4.2, 1.4, 1.5, 1.0      -0.13
+13     secpo  2.9, 0.8, 2.1, 0.8      -0.11
+20     base   7.7, 1.9, 0.8, 0.6      -0.19
+20     secpo  30.1, 12.8, 10.8, 8.8   -0.29
+26     base   16.9, 3.9, 4.8, 3.6     -0.12
+26     secpo  48.1, 36.6, 25.7, 23.1  -0.23
+
+Convergence (limit: 500 L-BFGS iterations)
+followup: 2,578 fits, 3 to 500 iterations, largest final gradient entry 3.8e-04; 9 reached the limit
+run_report: 12 fits, 322 to 395 iterations, largest final gradient entry 2.0e-04; 0 reached the limit
+Iterations of the fit on all train rows: Layer 13 122 / 141; Layer 16 149 / 160; Layer 20 167 / 163; Layer 26 168 / 192; Layer 32 169 / 208
+Shuffled-label fits made again here: iterations Layer 13 base [376, 371, 369]; Layer 13 secpo [368, 384, 395]; Layer 26 base [344, 335, 345]; Layer 26 secpo [347, 331, 322]. Largest difference from control_results.json: 0.0e+00

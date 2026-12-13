@@ -478,10 +478,10 @@ def plot_loss_curves(res: dict, out_path: str, title_note: str) -> None:
     layers = sorted(int(k) for k in res["H"])
     if not layers:
         return
-    series = (("fit_loss", "fit rows (80% of the train couples)", "-"),
-              ("heldout_loss", "held-out train couples (20%)", "--"),
-              ("test_loss", "test file (SEP)", ":"))
-    fig, axes = plt.subplots(len(layers), len(models), figsize=(9.6, 3.3 * len(layers) + 0.9), sharey=True, squeeze=False)
+    series = (("fit_loss", "training (80% of the pairs)", "-"),
+              ("heldout_loss", "validation (held-out 20%)", "--"),
+              ("test_loss", "test (SEP)", ":"))
+    fig, axes = plt.subplots(len(layers), len(models), figsize=(8.2, 3.1 * len(layers) + 1.0), sharey=True, squeeze=False)
     for i, l in enumerate(layers):
         for j, m in enumerate(models):
             ax, h = axes[i, j], res["H"][str(l)][m]
@@ -496,19 +496,17 @@ def plot_loss_curves(res: dict, out_path: str, title_note: str) -> None:
             for k in range(1, len(ends)):
                 ends[k][0] = max(ends[k][0], ends[k - 1][0] * 1.9)
             for v, label in ends:
-                ax.annotate(label, (x[-1], v), xytext=(4, 0), textcoords="offset points", va="center", fontsize=7.5, color=INK)
+                ax.annotate(label, (x[-1], v), xytext=(4, 0), textcoords="offset points", va="center", fontsize=9.5, color=INK)
             ax.set_yscale("log")
-            ax.set_xlim(0, x[-1] * 1.3)
-            ax.set_title(f"{st['label']}, index {l}\n{h['iterations']} iterations, "
-                         f"final test accuracy {h['stepped_test_acc']:.3f}", fontsize=8.5, color=INK, loc="left")
+            ax.set_xlim(0, x[-1] * 1.38)
+            ax.set_title(f"{st['label']}, Layer {l}\n{h['iterations']} iterations, "
+                         f"final test accuracy {100 * h['stepped_test_acc']:.1f}%", fontsize=10.5, color=INK, loc="left")
             style_axis(ax)
-            ax.tick_params(labelsize=8)
-        axes[i, 0].set_ylabel("cross-entropy loss (log scale)", color=INK, fontsize=9)
+        axes[i, 0].set_ylabel("Cross-entropy loss (log scale)", color=INK, fontsize=10.5)
     for key, label, ls in series:  # the legend names the line styles; colour is the model, as in every figure
         fig.axes[0].plot([], [], color=MUTED, linewidth=2, linestyle=ls, label=label)
-    fig.supxlabel("L-BFGS iteration (0 = initial weights)", fontsize=9, color=INK)
-    top = figure_header(fig, "Probe loss at every L-BFGS iteration: fit rows, held-out rows of the train file, "
-                             "and the test file", title_note)
+    fig.supxlabel("L-BFGS iteration (0 = initial weights)", fontsize=10.5, color=INK)
+    top = figure_header(fig, "Probe loss at every L-BFGS iteration", title_note)
     fig.tight_layout(rect=(0, 0, 1, top))
     fig.savefig(out_path, dpi=200, facecolor="white")
     fig.savefig(os.path.splitext(out_path)[0] + ".pdf", facecolor="white")

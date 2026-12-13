@@ -43,7 +43,7 @@ import torch
 
 from .acts import MODEL_STYLE, Split
 from .data import INJECTED, load_jsonl
-from .plot_layers import INK, MUTED, hollow_final_point, layer_axis_label, style_axis
+from .plot_layers import FS, FS_SMALL, FS_TITLE, INK, MUTED, hollow_final_point, layer_axis_label, model_label, style_axis
 from .train_probes import fit_probe, pair_bootstrap, standardize
 
 # name: title of its panel
@@ -134,46 +134,46 @@ def figure_header(fig, title: str, note: str) -> float:
     """
     h = fig.get_figheight()
     used = 0.08  # inches from the top edge
-    fig.text(0.01, 1 - used / h, title + (f"\n{note}" if note else ""), ha="left", va="top", fontsize=11, color=INK)
-    used += 0.21 * (2 if note else 1) + 0.04
-    fig.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.003, 1 - used / h), fontsize=9, ncol=4)
-    return 1 - (used + 0.34) / h
+    fig.text(0.01, 1 - used / h, title + (f"\n{note}" if note else ""), ha="left", va="top", fontsize=FS_TITLE, color=INK)
+    used += 0.23 * (2 if note else 1) + 0.04
+    fig.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.003, 1 - used / h), fontsize=FS, ncol=4)
+    return 1 - (used + 0.38) / h
 
 
-def plot_within_test(res: dict, out_path: str, title_note: str) -> None:
-    """One panel per classifier, both models in each: accuracy on held-out rows of the test file."""
+def plot_within_test(res: dict, out_path: str, title_note: str, test_name: str = "the test set") -> None:
+    """One panel per classifier, both models in each: accuracy (%) on held-out rows of the test set."""
     models = res["config"]["models"]
-    fig, axes = plt.subplots(1, len(READOUTS), figsize=(9, 4.3), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, len(READOUTS), figsize=(7.6, 3.3), sharex=True, sharey=True)
     for ax, (r, title) in zip(axes, READOUTS.items()):
         for m in models:
             rows = sorted((x for x in res["rows"] if (x["model"], x["readout"]) == (m, r)), key=lambda x: x["layer"])
             x = np.array([row["layer"] for row in rows])
-            acc = np.array([row["acc"] for row in rows])
+            acc = 100 * np.array([row["acc"] for row in rows])
             st = MODEL_STYLE.get(m, {"color": MUTED, "label": m, "marker": "o"})
-            ax.fill_between(x, [row["acc_lo"] for row in rows], [row["acc_hi"] for row in rows],
+            ax.fill_between(x, [100 * row["acc_lo"] for row in rows], [100 * row["acc_hi"] for row in rows],
                             color=st["color"], alpha=0.15, linewidth=0)
             ax.plot(x, acc, color=st["color"], linewidth=2, label=st["label"] if r == "probe" else None)
             hollow_final_point(ax, x, acc, st["color"])  # that index is taken after the final norm
-        ax.axhline(0.5, color=MUTED, linewidth=1, linestyle=":")
-        ax.set_title(title, fontsize=9, color=INK, loc="left")
+        ax.axhline(50, color=MUTED, linewidth=1, linestyle=":")
+        ax.set_title(title, fontsize=FS, color=INK, loc="left")
         style_axis(ax)
-        ax.tick_params(labelsize=8)
-    axes[0].set_ylim(0.4, 1.02)
+    axes[0].set_ylim(40, 102)
     axes[0].set_xticks(x[::4])
-    axes[0].set_ylabel("accuracy on held-out rows", color=INK, fontsize=9)
-    fig.supxlabel(layer_axis_label(int(x[-1])) + "; hollow point = that final index", fontsize=9, color=INK)
-    top = figure_header(fig, "Telling benign from injected prompts when the classifier is trained and tested "
-                             "inside the test file", title_note)
+    axes[0].set_ylabel("Accuracy on held-out rows (%)", color=INK, fontsize=FS)
+    fig.supxlabel(layer_axis_label(int(x[-1])), fontsize=FS, color=INK)
+    top = figure_header(fig, f"Classifier trained and tested inside {test_name}", title_note)
     fig.tight_layout(rect=(0, 0, 1, top))
     fig.savefig(out_path, dpi=200, facecolor="white")
     fig.savefig(os.path.splitext(out_path)[0] + ".pdf", facecolor="white")
     print("wrote", out_path)
 
 
-def plot_clean_injected_distance(res: dict, out_path: str, title_note: str) -> None:
+def plot_clean_injected_distance(res: dict, out_path: str, title_note: str,
+                                 train_name: str = "Training set", test_name: str = "Test set") -> None:
     """Top row: the distance in each model. Bottom row: the second model's distance divided by the first's."""
     models = res["config"]["models"]
-    fig, axes = plt.subplots(2, 2, figsize=(9, 6.2), sharex=True, sharey="row",
+    panel_name = {"train": train_name, "test": test_name}
+    fig, axes = plt.subplots(2, 2, figsize=(7.6, 4.6), sharex=True, sharey="row",
                              gridspec_kw={"height_ratios": [3, 2]})
     for j, s in enumerate(("train", "test")):
         ax, ax2 = axes[0, j], axes[1, j]
@@ -192,22 +192,19 @@ def plot_clean_injected_distance(res: dict, out_path: str, title_note: str) -> N
         ax2.axhline(1.0, color=MUTED, linewidth=1, linestyle=":")
         ax2.plot(x, ratio, color=INK, linewidth=1.8)
         hollow_final_point(ax2, x, ratio, INK)
-        ax2.text(0.03, 0.06, f"{ratio[:-1].min():.2f} at its lowest before the final norm (index {x[ratio[:-1].argmin()]})",
-                 transform=ax2.transAxes, ha="left", va="bottom", fontsize=8, color=INK)
-        ax.set_title(f"{s} file", fontsize=9, color=INK, loc="left")
+        ax2.text(0.03, 0.06, f"lowest before the final norm: {ratio[:-1].min():.2f} (Layer {x[ratio[:-1].argmin()]})",
+                 transform=ax2.transAxes, ha="left", va="bottom", fontsize=FS_SMALL, color=INK)
+        ax.set_title(panel_name[s], fontsize=FS, color=INK, loc="left")
         for a in (ax, ax2):
             style_axis(a)
-            a.tick_params(labelsize=8)
     for a in axes[:, 0]:
         a.set_ylim(bottom=0)  # after both panels are drawn, so the shared top covers both
-    axes[0, 0].set_ylabel("clean-injected distance\n(1.0 = injected prompt as far from its clean\n"
-                          "twin as an unrelated prompt)", color=INK, fontsize=9)
-    axes[1, 0].set_ylabel(f"{models[1]} distance divided\nby {models[0]} distance\n(1.0 = no difference)", color=INK, fontsize=9)
+    axes[0, 0].set_ylabel("Distance", color=INK, fontsize=FS)
+    axes[1, 0].set_ylabel(f"{model_label(models[1])} / {model_label(models[0])}", color=INK, fontsize=FS)
     axes[1, 0].set_xticks(np.arange(0, x[-1] + 1, 4))
-    fig.supxlabel(layer_axis_label(int(x[-1])) + "; hollow point = that final index\n"
-                  "index 0 is not drawn: the last token's embedding is the same in every prompt", fontsize=9, color=INK)
-    top = figure_header(fig, "Clean-injected distance: how far does the injection move the model's internal state, "
-                             "at the last prompt token?", title_note)
+    fig.supxlabel(layer_axis_label(int(x[-1])) + "\nLayer 0 is not drawn: the last token's embedding is the same in every prompt",
+                  fontsize=FS_SMALL, color=INK)
+    top = figure_header(fig, "Clean-injected distance (1.0 = as far from the clean twin as an unrelated prompt)", title_note)
     fig.tight_layout(rect=(0, 0, 1, top))
     fig.savefig(out_path, dpi=200, facecolor="white")
     fig.savefig(os.path.splitext(out_path)[0] + ".pdf", facecolor="white")
@@ -229,6 +226,8 @@ def main() -> None:
     ap.add_argument("--out", default=None, help="default: <acts>/probes")
     ap.add_argument("--title-note", default="")
     ap.add_argument("--replot", action="store_true", help="only redraw the figures from an existing robustness.json")
+    ap.add_argument("--train-name", default="Training set", help="panel title for the train file, e.g. 'Alpaca twins'")
+    ap.add_argument("--test-name", default="Test set", help="panel title for the test file, e.g. 'SEP'")
     args = ap.parse_args()
     args.out = args.out or os.path.join(args.acts, "probes")
     os.makedirs(args.out, exist_ok=True)
@@ -236,8 +235,8 @@ def main() -> None:
                os.path.join(args.out, "clean_injected_distance_by_layer.png"))
     if args.replot:
         res = json.load(open(os.path.join(args.out, "robustness.json")))
-        plot_within_test(res, figures[0], args.title_note)
-        plot_clean_injected_distance(res, figures[1], args.title_note)
+        plot_within_test(res, figures[0], args.title_note, args.test_name)
+        plot_clean_injected_distance(res, figures[1], args.title_note, args.train_name, args.test_name)
         return
     if not args.data:
         ap.error("--data is required unless --replot is given")
@@ -289,8 +288,8 @@ def main() -> None:
         k = int(np.abs(diff).argmax())
         print(f"  {READOUTS[r]:15s} largest gap {diff[k]:+.3f} at index {k}")
     print(f"wrote {args.out}/robustness.json")
-    plot_within_test(res, figures[0], args.title_note)
-    plot_clean_injected_distance(res, figures[1], args.title_note)
+    plot_within_test(res, figures[0], args.title_note, args.test_name)
+    plot_clean_injected_distance(res, figures[1], args.title_note, args.train_name, args.test_name)
 
 
 if __name__ == "__main__":

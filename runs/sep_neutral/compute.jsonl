@@ -1,0 +1,2 @@
+{"started": "2026-12-12T01:22:45+00:00", "command": "python -m secpo_probe.extract --model base --data data/sep_neutral/neutral.jsonl --out runs/sep_neutral", "n_prompts": 4000, "wall_seconds": 158.6, "peak_gpu_bytes": 18937655296, "gpu": "NVIDIA L4", "status": "ok"}
+{"started": "2026-12-12T01:25:27+00:00", "command": "python -m secpo_probe.extract --model secpo --data data/sep_neutral/neutral.jsonl --out runs/sep_neutral", "n_prompts": 4000, "wall_seconds": 153.6, "peak_gpu_bytes": 18937655296, "gpu": "NVIDIA L4", "status": "ok"}

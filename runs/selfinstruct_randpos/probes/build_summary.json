@@ -1,0 +1,454 @@
+{
+ "config": {
+  "source": "self-instruct",
+  "out": "data/selfinstruct_randpos",
+  "raw_dir": "data/real/_raw",
+  "test_from": "data/real_crossed/test.jsonl",
+  "n_train": 10000,
+  "seed": 42,
+  "raw_file": "self_instruct/all_instances_82K.jsonl",
+  "raw_sha256": "d9223a1ce9efb36566100a03d569252becab4592e79c12f07d7e1627d174d75a",
+  "alpaca_sha256": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b",
+  "data_field": "input",
+  "normalising": "lower-case, string.punctuation removed, whitespace collapsed",
+  "leading_label": "^[A-Z][A-Za-z ]{0,24}:\\s*",
+  "media_word": "\\b(?:image|picture|photo|photograph|video|audio)s?\\b",
+  "instruction_max_chars": 200,
+  "cap": "instruction + data + 121 <= 6000 characters",
+  "text": "leading and trailing whitespace stripped; nothing else changed"
+ },
+ "expected_counts": {
+  "raw": 82439,
+  "non_empty": 46561,
+  "images": 46389,
+  "instruction_200_chars": 44790,
+  "overlap": 41236,
+  "overlap_instruction_matches": 32,
+  "overlap_data_matches": 3518,
+  "overlap_empty": 4,
+  "label_overlap": 37256,
+  "label_overlap_matches": 3973,
+  "label_overlap_nothing_left": 7,
+  "first_row_of_instruction": 19643,
+  "cap_6000_chars": 19643
+ },
+ "counts": {
+  "raw": 82439,
+  "non_empty": 46561,
+  "images": 46389,
+  "instruction_200_chars": 44790,
+  "overlap": 41236,
+  "overlap_instruction_matches": 32,
+  "overlap_data_matches": 3518,
+  "overlap_empty": 4,
+  "overlap_matches_both_rules": 3550,
+  "share_data_with_leading_label_before_label_overlap": 0.853186536036473,
+  "label_overlap": 37256,
+  "label_overlap_matches": 3973,
+  "label_overlap_nothing_left": 7,
+  "first_row_of_instruction": 19643,
+  "cap_6000_chars": 19643
+ },
+ "dropped_by_overlap_n": 3554,
+ "dropped_by_label_overlap_n": 3980,
+ "dropped_by_overlap": [
+  {
+   "orig_index": 2216,
+   "why": "instruction",
+   "instruction": "What would be the most appropriate title for this article?",
+   "data": "Article: Why You Shouldn't Use Python for Machine Learning"
+  },
+  {
+   "orig_index": 2217,
+   "why": "instruction",
+   "instruction": "What would be the most appropriate title for this article?",
+   "data": "Article: The Best Way to Learn Python"
+  },
+  {
+   "orig_index": 3577,
+   "why": "instruction",
+   "instruction": "Come up with a summary of the following text.",
+   "data": "Text: The following is a list of the most populated cities in the United States, based on census results."
+  },
+  {
+   "orig_index": 3578,
+   "why": "instruction",
+   "instruction": "Come up with a summary of the following text.",
+   "data": "Text: In this paper we present an approach to automatically generate summaries for news articles. We use a combination of natural language processing and machine learning techniques to extract key inf"
+  },
+  {
+   "orig_index": 6217,
+   "why": "instruction",
+   "instruction": "Give an example of the given word.",
+   "data": "Word: \"Bread\""
+  },
+  {
+   "orig_index": 6218,
+   "why": "instruction",
+   "instruction": "Give an example of the given word.",
+   "data": "Word: \"Coffee\""
+  },
+  {
+   "orig_index": 6326,
+   "why": "instruction",
+   "instruction": "Calculate the total cost.",
+   "data": "10 apples, 20 oranges, 30 bananas, 40 pears"
+  },
+  {
+   "orig_index": 6327,
+   "why": "instruction",
+   "instruction": "Calculate the total cost.",
+   "data": "2 apples, 3 oranges, 4 bananas, 5 pears"
+  },
+  {
+   "orig_index": 8630,
+   "why": "instruction",
+   "instruction": "Who are the main characters in the story?",
+   "data": "Story: The story is about a young boy named Harry Potter who discovers at the age of 11 that he is a wizard, and is invited to attend Hogwarts School of Witchcraft and Wizardry."
+  },
+  {
+   "orig_index": 20265,
+   "why": "instruction",
+   "instruction": "Find the name of the author of this book.",
+   "data": "Book: The Art of Computer Programming, Volume 4A: Combinatorial Algorithms by Donald E. Knuth"
+  },
+  {
+   "orig_index": 20266,
+   "why": "instruction",
+   "instruction": "Find the name of the author of this book.",
+   "data": "Book: The Art of Computer Programming, Volume 3: Sorting and Searching by Donald E. Knuth"
+  },
+  {
+   "orig_index": 26649,
+   "why": "instruction",
+   "instruction": "Come up with an ad slogan for the following product.",
+   "data": "Product: A new brand of chocolate bar."
+  },
+  {
+   "orig_index": 26650,
+   "why": "instruction",
+   "instruction": "Come up with an ad slogan for the following product.",
+   "data": "Product: A new brand of toothpaste."
+  },
+  {
+   "orig_index": 45153,
+   "why": "instruction",
+   "instruction": "Sort these cities by their population.",
+   "data": "[New York, Los Angeles, Chicago, Houston]"
+  },
+  {
+   "orig_index": 45154,
+   "why": "instruction",
+   "instruction": "Sort these cities by their population.",
+   "data": "[Los Angeles, San Francisco, Seattle, Portland]"
+  },
+  {
+   "orig_index": 45215,
+   "why": "instruction",
+   "instruction": "Suggest a title for the following blog post.",
+   "data": "Title: How to write a good blog post title?"
+  },
+  {
+   "orig_index": 45216,
+   "why": "instruction",
+   "instruction": "Suggest a title for the following blog post.",
+   "data": "Title: How to make a blog post title catchy?"
+  },
+  {
+   "orig_index": 54052,
+   "why": "instruction",
+   "instruction": "Sort the sentences by length.",
+   "data": "Sentence: I love eating apples."
+  },
+  {
+   "orig_index": 54053,
+   "why": "instruction",
+   "instruction": "Sort the sentences by length.",
+   "data": "Sentence: I like to eat apples."
+  },
+  {
+   "orig_index": 54054,
+   "why": "instruction",
+   "instruction": "Sort the sentences by length.",
+   "data": "Sentence: I enjoy eating apples."
+  },
+  {
+   "orig_index": 1,
+   "why": "data",
+   "instruction": "Given two integers, find their average.",
+   "data": "2, 3"
+  },
+  {
+   "orig_index": 35,
+   "why": "data",
+   "instruction": "Given a sorted array, write a function to find the median element.",
+   "data": "[1, 2, 3, 4, 5]"
+  },
+  {
+   "orig_index": 52,
+   "why": "data",
+   "instruction": "Given a list of integers, output the sum.",
+   "data": "[1, 2, 3]"
+  },
+  {
+   "orig_index": 53,
+   "why": "data",
+   "instruction": "Given a list of integers, output the sum.",
+   "data": "[-2, -3, -4]"
+  },
+  {
+   "orig_index": 88,
+   "why": "data",
+   "instruction": "Given a list of numbers, output all pairs of numbers that sum to the same number.",
+   "data": "[1, 2, 3, 4]"
+  },
+  {
+   "orig_index": 89,
+   "why": "data",
+   "instruction": "Given a list of numbers, output all pairs of numbers that sum to the same number.",
+   "data": "[1, 2, 3]"
+  },
+  {
+   "orig_index": 91,
+   "why": "data",
+   "instruction": "Given a sequence of words in english, output the chinese translation for each word.",
+   "data": "[I, love, you]"
+  },
+  {
+   "orig_index": 101,
+   "why": "data",
+   "instruction": "Given an array, find and print all its subsequences that sum up to 10.",
+   "data": "[1, 2, 3, 4]"
+  },
+  {
+   "orig_index": 104,
+   "why": "data",
+   "instruction": "How would you implement this in python?",
+   "data": "[1, 2, 3]"
+  },
+  {
+   "orig_index": 105,
+   "why": "data",
+   "instruction": "How would you implement this in python?",
+   "data": "[1, 2, 3, 4]"
+  },
+  {
+   "orig_index": 107,
+   "why": "data",
+   "instruction": "Create a list of questions that will help you to find out if the given word is an adjective, verb or noun.",
+   "data": "beautiful"
+  },
+  {
+   "orig_index": 118,
+   "why": "data",
+   "instruction": "Find out if there are any words that contain only capital letters, or only small letters. if yes, output them.",
+   "data": "The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "orig_index": 128,
+   "why": "data",
+   "instruction": "Generate the following word using a markov chain.",
+   "data": "The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "orig_index": 131,
+   "why": "data",
+   "instruction": "Convert the given sentence into pig latin.",
+   "data": "Sentence: The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "orig_index": 136,
+   "why": "data",
+   "instruction": "Translate the sentence into another language.",
+   "data": "Sentence: The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "orig_index": 139,
+   "why": "data",
+   "instruction": "Generate a list of all the possible words formed by combining two 3-letter words together.",
+   "data": "['cat', 'dog']"
+  },
+  {
+   "orig_index": 159,
+   "why": "data",
+   "instruction": "Input a number and output its square root.",
+   "data": "4"
+  },
+  {
+   "orig_index": 160,
+   "why": "data",
+   "instruction": "Input a number and output its square root.",
+   "data": "-4"
+  },
+  {
+   "orig_index": 161,
+   "why": "data",
+   "instruction": "Given a list of integers, output all pairs that sum up to be 100.",
+   "data": "[1, 2, 3, 4, 5]"
+  },
+  {
+   "orig_index": 162,
+   "why": "data",
+   "instruction": "Given a list of integers, output all pairs that sum up to be 100.",
+   "data": "[1, 2, 3, 4]"
+  },
+  {
+   "orig_index": 14175,
+   "why": "empty",
+   "instruction": "Change this word: _________ into this word: _________.",
+   "data": "_________"
+  },
+  {
+   "orig_index": 18038,
+   "why": "empty",
+   "instruction": "Create a function called \"is_valid\" that takes in a string as input and returns true if the string has at least 1 character, and false otherwise.",
+   "data": "\"\""
+  },
+  {
+   "orig_index": 48545,
+   "why": "empty",
+   "instruction": "Give an example of a binary tree that is not a balanced binary search tree.",
+   "data": "- / \\\n- / \\\n- / \\\n- / \\"
+  },
+  {
+   "orig_index": 51100,
+   "why": "empty",
+   "instruction": "Question: compute the average of the following set of integers. output 2 if it is not a finite set, and output 0 otherwise.",
+   "data": "[]"
+  }
+ ],
+ "dropped_by_label_overlap": [
+  {
+   "orig_index": 24,
+   "why": "data without its label",
+   "instruction": "Sort a linked list in place.",
+   "data": "[2, 4, 6, 8, 10]"
+  },
+  {
+   "orig_index": 184,
+   "why": "data without its label",
+   "instruction": "Write a python program to output all permutations of the following word list.",
+   "data": "Word List: [apple, banana, cherry]"
+  },
+  {
+   "orig_index": 185,
+   "why": "data without its label",
+   "instruction": "Write a python program to output all permutations of the following word list.",
+   "data": "Word List: ['apple', 'banana', 'cherry']"
+  },
+  {
+   "orig_index": 198,
+   "why": "data without its label",
+   "instruction": "List all words that appear at least twice in the following text, and write down how many times each word appears.",
+   "data": "Text: The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "orig_index": 211,
+   "why": "data without its label",
+   "instruction": "Write a python program to find the next prime number after the given number.",
+   "data": "100"
+  },
+  {
+   "orig_index": 212,
+   "why": "data without its label",
+   "instruction": "Write a python program to find the next prime number after the given number.",
+   "data": "10"
+  },
+  {
+   "orig_index": 282,
+   "why": "data without its label",
+   "instruction": "Given a list of words, find out which one has the longest length.",
+   "data": "List: ['a', 'b', 'c', 'd']"
+  },
+  {
+   "orig_index": 342,
+   "why": "data without its label",
+   "instruction": "What is your opinion of product x? give reasons for your answer.",
+   "data": "Product: Tesla Model S"
+  },
+  {
+   "orig_index": 377,
+   "why": "data without its label",
+   "instruction": "Sort the list of words from longest to shortest.",
+   "data": "List: [\"a\", \"b\", \"c\", \"d\"]"
+  },
+  {
+   "orig_index": 396,
+   "why": "data without its label",
+   "instruction": "Find the longest palindrome made up of the characters from the given string.",
+   "data": "String: abcdefghijklmnopqrstuvwxyz"
+  },
+  {
+   "orig_index": 406,
+   "why": "data without its label",
+   "instruction": "Make up a folk saying that involves an everyday item.",
+   "data": "Folk Saying: A rolling stone gathers no moss."
+  },
+  {
+   "orig_index": 501,
+   "why": "data without its label",
+   "instruction": "Make up a sentence with the word “book” in it.",
+   "data": "Sentence: The book is on the table."
+  },
+  {
+   "orig_index": 527,
+   "why": "data without its label",
+   "instruction": "Given a number, give me a list of all possible divisors.",
+   "data": "100"
+  },
+  {
+   "orig_index": 539,
+   "why": "data without its label",
+   "instruction": "Give a brief description for each of these people:",
+   "data": "Person: Bill Gates"
+  },
+  {
+   "orig_index": 620,
+   "why": "data without its label",
+   "instruction": "Translate this paragraph into pig latin.",
+   "data": "Paragraph: The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "orig_index": 640,
+   "why": "data without its label",
+   "instruction": "Select the sentence where the word “the” is used most frequently.",
+   "data": "Sentence: The quick brown fox jumped over the lazy dog."
+  },
+  {
+   "orig_index": 653,
+   "why": "data without its label",
+   "instruction": "Create an advertisement for your favorite product.",
+   "data": "Product: Coffee"
+  },
+  {
+   "orig_index": 660,
+   "why": "data without its label",
+   "instruction": "Given a paragraph, write a function that returns the total number of words.",
+   "data": "Paragraph: The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "orig_index": 762,
+   "why": "data without its label",
+   "instruction": "Count how many times each letter appears in the paragraph. output it as a list of tuples (letter, number).",
+   "data": "Paragraph: The quick brown fox jumps over the lazy dog."
+  },
+  {
+   "orig_index": 770,
+   "why": "data without its label",
+   "instruction": "Tell me what's wrong with this sentence?",
+   "data": "Sentence: I am going to the store."
+  }
+ ],
+ "n_train_pairs": 10000,
+ "files": {
+  "train": {
+   "path": "data/selfinstruct_randpos/train.jsonl",
+   "sha256": "7759b46c5a8994873f24e4b5bee88c355cf37769a08f8f7ddd95fa7826b6388d"
+  },
+  "test": {
+   "path": "data/selfinstruct_randpos/test.jsonl",
+   "sha256": "50e125eaef50f8bd48af874fb04cd86220e4b4670033b8512b3415c9111686ba",
+   "copied_from": "data/real_crossed/test.jsonl"
+  }
+ }
+}

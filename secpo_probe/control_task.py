@@ -29,7 +29,7 @@ import numpy as np
 import torch
 
 from .acts import MODEL_STYLE, Split
-from .plot_layers import INK, MUTED, hollow_final_point, layer_axis_label, style_axis
+from .plot_layers import FS, FS_SMALL, FS_TITLE, INK, MUTED, hollow_final_point, layer_axis_label, style_axis
 from .train_probes import fit_probe, standardize
 
 
@@ -67,30 +67,29 @@ def run_control_model(model: str, args, device) -> list[dict]:
 
 
 def plot_capacity(rows: list[dict], models: list[str], out_path: str, title_note: str) -> None:
-    fig, ax = plt.subplots(figsize=(8, 4.2))
+    fig, ax = plt.subplots(figsize=(6.2, 4.0))
     for m in models:
         mine = sorted((r for r in rows if r["model"] == m), key=lambda r: r["layer"])
         x = np.array([r["layer"] for r in mine])
-        ctrl = np.array([r["ctrl_train_acc"] for r in mine])
+        ctrl = 100 * np.array([r["ctrl_train_acc"] for r in mine])
         st = MODEL_STYLE.get(m, {"color": MUTED, "label": m, "marker": "o"})
-        ax.fill_between(x, [r["ctrl_train_acc_min"] for r in mine], [r["ctrl_train_acc_max"] for r in mine],
+        ax.fill_between(x, [100 * r["ctrl_train_acc_min"] for r in mine], [100 * r["ctrl_train_acc_max"] for r in mine],
                         color=st["color"], alpha=0.15, linewidth=0)
         ax.plot(x, ctrl, color=st["color"], marker=st["marker"], markersize=4, linewidth=2, label=st["label"])
         hollow_final_point(ax, x, ctrl, st["color"])
-    ax.axhline(0.5, color=MUTED, linewidth=1, linestyle=":")
-    ax.annotate("no memorization", (x[-1], 0.5), xytext=(0, 4), textcoords="offset points",
-                ha="right", fontsize=8, color=MUTED)
-    real = [r["real_train_acc"] for r in rows if r["layer"] > 0]
-    span = f"{min(real):.3f}" if max(real) - min(real) < 5e-4 else f"{min(real):.3f} to {max(real):.3f}"
-    ax.text(0.99, 0.5, f"for comparison, train accuracy on the real labels\nis {span} from index 1 up, in both models",
-            transform=ax.transAxes, ha="right", va="center", fontsize=8, color=INK, linespacing=1.4)
-    ax.set_ylabel("probe TRAIN accuracy on shuffled labels", color=INK)
-    ax.set_xlabel(layer_axis_label(int(x[-1])) + "; hollow point = that final index", color=INK)
-    ax.set_xticks(x[::2])
-    ax.set_ylim(0.4, 1.02)
-    ax.legend(frameon=False, loc="center left", bbox_to_anchor=(0.08, 0.5), fontsize=8)
-    title = "Capacity check: the probe fits shuffled labels, so train accuracy is uninformative"
-    ax.set_title(title + (f"\n{title_note}" if title_note else ""), color=INK, fontsize=11, loc="left")
+    ax.axhline(50, color=MUTED, linewidth=1, linestyle=":")
+    ax.annotate("no memorization", (x[-1], 50), xytext=(0, 4), textcoords="offset points",
+                ha="right", fontsize=FS_SMALL, color=MUTED)
+    real = [100 * r["real_train_acc"] for r in rows if r["layer"] > 0]
+    span = f"{min(real):.1f}%" if max(real) - min(real) < 0.05 else f"{min(real):.1f}% to {max(real):.1f}%"
+    ax.set_ylabel("Training accuracy on\nshuffled labels (%)", color=INK, fontsize=FS)
+    ax.set_xlabel(layer_axis_label(int(x[-1])), color=INK, fontsize=FS)
+    ax.set_xticks(x[::4])
+    ax.set_ylim(40, 102)
+    ax.legend(frameon=False, loc="center", bbox_to_anchor=(0.6, 0.66), fontsize=FS, ncol=2)  # clear of the curves at any training size
+    # the title states what is drawn and the real-label accuracy, and holds for any training-set size
+    title = f"Shuffled-label check (real labels: {span} from Layer 1 up)"
+    ax.set_title(title + (f"\n{title_note}" if title_note else ""), color=INK, fontsize=FS_TITLE, loc="left")
     style_axis(ax)
     fig.savefig(out_path, dpi=200, bbox_inches="tight", facecolor="white")
     fig.savefig(os.path.splitext(out_path)[0] + ".pdf", bbox_inches="tight", facecolor="white")
@@ -109,10 +108,16 @@ def main() -> None:
     ap.add_argument("--n-shuffles", type=int, default=3, help="number of random label shuffles to average")
     ap.add_argument("--out", default=None, help="default: <acts>/probes")
     ap.add_argument("--title-note", default="")
+    ap.add_argument("--replot", action="store_true", help="only redraw the figure from an existing control_results.json")
     args = ap.parse_args()
 
     args.out = args.out or os.path.join(args.acts, "probes")
     os.makedirs(args.out, exist_ok=True)
+    if args.replot:
+        saved = json.load(open(os.path.join(args.out, "control_results.json")))
+        plot_capacity(saved["rows"], saved["config"]["models"],
+                      os.path.join(args.out, "control_capacity_by_layer.png"), args.title_note)
+        return
     real_res = json.load(open(args.results or os.path.join(args.out, "results.json")))
     real_train = {(r["model"], r["layer"]): r["train_acc"] for r in real_res["rows"]}
 

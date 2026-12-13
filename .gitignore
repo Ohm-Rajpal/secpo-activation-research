@@ -5,4 +5,26 @@ __pycache__/
 /data/real/
 /data/real_crossed/
 /data/crossed/
+# training twins of the follow-up runs; raw downloads go in data/real/_raw/, ignored above
+/data/real_crossed_randpos/
+/data/selfinstruct_randpos/
+/data/dolly_randpos/
 .ipynb_checkpoints/
+# paper files and reviews: the paper is written on Overleaf; these are local copies and build output
+/CS182*
+/figures/
+/references.bib
+/nips15submit_e.sty
+# local tooling
+/.claude/
+# rebuilt from data/sep_neutral/statements.json by `python -m secpo_probe.neutral_control build`
+/data/sep_neutral/neutral.jsonl
+# LaTeX build byproducts from compiling the paper in the repo root
+/*.aux
+/*.bbl
+/*.blg
+/*.fdb_latexmk
+/*.fls
+/*.log
+/*.out
+/*.synctex.gz

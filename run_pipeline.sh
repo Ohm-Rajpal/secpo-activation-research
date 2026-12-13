@@ -7,6 +7,8 @@
 #
 # DATA_DIR must contain train.jsonl and test.jsonl (see DATA_FORMAT.md).
 # Set S3_PREFIX="" to skip the upload.
+# Set VENV to the Python environment to use (default /opt/pytorch), or VENV="" to use
+# the python that is already on PATH.
 set -euo pipefail
 
 DATA_DIR=${1:?usage: ./run_pipeline.sh DATA_DIR RUN_DIR [TITLE_NOTE]}
@@ -14,7 +16,8 @@ RUN_DIR=${2:?usage: ./run_pipeline.sh DATA_DIR RUN_DIR [TITLE_NOTE]}
 NOTE=${3:-}
 S3_PREFIX=${S3_PREFIX-s3://dl-team-activations-ohmrajpal/$(basename "$RUN_DIR")}
 
-source /opt/pytorch/bin/activate
+VENV=${VENV-/opt/pytorch}
+if [ -n "$VENV" ]; then source "$VENV/bin/activate"; fi
 cd "$(dirname "$0")"
 
 python -m secpo_probe.data "$DATA_DIR/train.jsonl" "$DATA_DIR/test.jsonl"

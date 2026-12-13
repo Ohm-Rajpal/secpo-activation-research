@@ -67,7 +67,7 @@ def main() -> None:
     args = ap.parse_args()
 
     fig, axes = plt.subplots(len(args.models), len(args.layers), squeeze=False,
-                             figsize=(3.6 * len(args.layers), 3.4 * len(args.models)))
+                             figsize=(3.0 * len(args.layers), 2.9 * len(args.models)))
     for i, m in enumerate(args.models):
         sp = Split(args.acts, m, args.split)
         rng = np.random.default_rng(args.seed)
@@ -80,13 +80,13 @@ def main() -> None:
                 ax.scatter(pts[:, 0], pts[:, 1], s=14, c=st["color"], marker=st["marker"],
                            alpha=0.6, linewidths=0.4, edgecolors="white", label=st["label"])
             ax.set_title(f"{MODEL_STYLE.get(m, {'label': m})['label']}\nlayer {l}",
-                         fontsize=9, color=INK, loc="left")
-            ax.set_xlabel(names[0], fontsize=8, color=MUTED)
-            ax.set_ylabel(names[1], fontsize=8, color=MUTED)
+                         fontsize=11, color=INK, loc="left")
+            ax.set_xlabel(names[0], fontsize=10, color=MUTED)
+            ax.set_ylabel(names[1], fontsize=10, color=MUTED)
             ax.tick_params(colors=MUTED, length=0, labelsize=7)
             for s in ax.spines.values():
                 s.set_color(GRID)
-    axes[0, -1].legend(frameon=False, fontsize=8, loc="best")
+    axes[0, -1].legend(frameon=False, fontsize=10, loc="best")
     head = f"Last-token hidden states, {args.method} projection, split '{args.split}'"
     fig.suptitle(head + (f" — {args.title_note}" if args.title_note else ""), fontsize=11, color=INK, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.96))
